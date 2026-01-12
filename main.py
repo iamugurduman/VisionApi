@@ -20,7 +20,7 @@ app = FastAPI(title="Vision Staj Projesi - Obje Tespiti API")
 print("Model yükleniyor...")
 # 1. Modeli Yükle
 # 'model.py' dosyasındaki ObjectDetector sınıfı burada şart!
-model = torch.load(MODEL_PATH, map_location=DEVICE)
+model = torch.load(MODEL_PATH, map_location=DEVICE, weights_only=False)
 model.eval()
 
 # 2. Etiketleri Yükle
