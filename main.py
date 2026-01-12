@@ -45,7 +45,7 @@ def preprocess_image(image_bytes):
     image = image.transpose((2, 0, 1))
     
     # Tensor yap, batch boyutu ekle ve normalize et (0-255 arası -> 0-1 arası değil, float32 yeterli)
-    image = torch.from_numpy(image).float()
+    image = torch.from_numpy(image).float() / 255.0
     image = image.unsqueeze(0)
     return image
 
