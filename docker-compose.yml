@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  vision-api:
+    build: .
+    container_name: vision-container
+    ports:
+      - "7001:7001"
+    volumes:
+      - .:/app
+    restart: always
