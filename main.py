@@ -7,11 +7,11 @@ import numpy as np
 import pickle
 import io
 from PIL import Image
-from model import ObjectDetector  # Az önce yarattığımız model.py dosyasından sınıfı çekiyoruz!
+from model import ObjectDetector  #model.py dosyasından sınıfı çekiyoruz
 import sys
-
+sys.modules['__main__'].ObjectDetector = ObjectDetector
 # Ayarlar
-DEVICE = "cpu" # Sunucuda CPU kullanacağız (Daha basit ve ucuz)
+DEVICE = "cpu" # Sunucuda CPU kullanacağız
 MODEL_PATH = "detector.pth"
 LE_PATH = "le.pickle"
 
@@ -19,7 +19,7 @@ app = FastAPI(title="Vision Staj Projesi - Obje Tespiti API")
 
 print("Model yükleniyor...")
 # 1. Modeli Yükle
-# 'model.py' dosyasındaki ObjectDetector sınıfı burada şart!
+# 'model.py' dosyasındaki ObjectDetector sınıfı burada şart
 model = torch.load(MODEL_PATH, map_location=DEVICE, weights_only=False)
 model.eval()
 
@@ -44,7 +44,7 @@ def preprocess_image(image_bytes):
     # (H, W, C) -> (C, H, W)
     image = image.transpose((2, 0, 1))
     
-    # Tensor yap, batch boyutu ekle ve normalize et (0-255 arası -> 0-1 arası değil, float32 yeterli)
+    # Tensor yap, batch boyutu ekle ve normalize et 
     image = torch.from_numpy(image).float() / 255.0
     image = image.unsqueeze(0)
     return image
